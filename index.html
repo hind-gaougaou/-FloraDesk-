@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+
+<body>
+    <header>
+
+        <nav>
+            <span class="logo">FloraDesk</span>
+            <ul>
+                <li>▦Tableau de bord</li>
+                <li>🌱Inventaire des plantes</li>
+                <li>☀️Météo agricole </li>
+            </ul>
+        </nav>
+    </header>
+
+
+
+
+    <main>
+
+
+
+
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Bienvenue dans votre espace de <p class="titre">gestion végétale</p>
+                </h1>
+                <p class="description">Supervision agronomique continue, gestion fine des stocks et régulation
+                    micro-climatique en temps
+                    réel.</p>
+            </div>
+            <button class="button-ajoute">+ Ajouter une plante</button>
+            <dialog id="plant-dialog">
+                <form id="plant-form">
+
+                    <h2>Ajouter une plante</h2>
+
+                    <label for="name">Nom commun</label>
+                    <input type="text" id="name" required>
+
+                    <label for="scientificName">Nom scientifique</label>
+                    <input type="text" id="scientificName" required>
+
+                    <label for="category">Catégorie</label>
+                    <input type="text" id="category" required>
+
+                    <label for="exposition">Exposition</label>
+                    <input type="text" id="exposition" required>
+
+                    <label for="watering">Arrosage</label>
+                    <input type="text" id="watering" required>
+
+                    <label for="quantity">Quantité</label>
+                    <input type="number" id="quantity" min="0" required>
+
+                    <label for="price">Prix (DH)</label>
+                    <input type="number" id="price" min="0.01" step="0.01" required>
+
+                    <label for="image">Image (URL facultative)</label>
+                    <input type="url" id="image">
+
+                    <button type="submit">Enregistrer</button>
+                    <button type="button" id="close-dialog">Annuler</button>
+                </form>
+            </dialog>
+
+        </section>
+        <section class="filters">
+
+            <!-- Recherche -->
+            <div class="search">
+                <label for="search">Rechercher une plante</label>
+                <input type="search" id="search" placeholder="Nom commun ou scientifique...">
+            </div>
+
+            <!-- Filtrage -->
+            <div class="filter">
+                <label for="category-filter">Catégorie</label>
+                <select id="category-filter">
+                    <option value="all">Toutes les catégories</option>
+                    <option value="interieur">Plante d'intérieur</option>
+                    <option value="aromatique">Aromatique</option>
+                    <option value="fruitier">Arbre fruitier</option>
+                    <option value="succulente">Succulente</option>
+                </select>
+            </div>
+
+            <!-- Tri -->
+            <div class="tri">
+                <label for="tri-plants">Trier par</label>
+                <select id="tri-plants">
+                    <option value="name-asc">Nom (A-Z)</option>
+                    <option value="name-desc">Nom (Z-A)</option>
+                    <option value="price-asc">Prix (croissant)</option>
+                    <option value="price-desc">Prix (décroissant)</option>
+                    <option value="quantity-asc">Quantité (croissante)</option>
+                    <option value="quantity-desc">Quantité (décroissante)</option>
+                </select>
+            </div>
+
+        </section>
+        <!-- cards -->
+
+     <section id="plants-list">
+
+        
+        <article class="plant-card">
+            <img src="" alt="">
+
+            <div class="plant-info">
+                <span class="plant-category">Plante ornementale</span>
+                <span class="stock-status">in the stock</span>
+
+                <h3>Monstera Deliciosa</h3>
+                <p class="scientific-name"></p>
+
+                <p>Quantité : <span></span></p>
+                <p>Prix unitaire : <span></span> DH</p>
+
+                <button class="btn-modifier" type="button">Modifier</button>
+                <button class="btn-supprimer" type="button">Supprimer</button>
+            </div>
+        </article>
+        <article class="plant-card">
+            <img src="" alt="">
+
+            <div class="plant-info">
+                <span class="plant-category">Plante ornementale</span>
+                <span class="stock-status">in the stock</span>
+
+                <h3>Monstera Deliciosa</h3>
+                <p class="scientific-name"></p>
+
+                <p>Quantité : <span></span></p>
+                <p>Prix unitaire : <span></span> DH</p>
+
+                <button class="btn-modifier" type="button">Modifier</button>
+                <button class="btn-supprimer" type="button">Supprimer</button>
+            </div>
+        </article>
+        <article class="plant-card">
+            <img src="" alt="">
+
+            <div class="plant-info">
+                <span class="plant-category">Plante ornementale</span>
+                <span class="stock-status">in the stock</span>
+
+                <h3>Monstera Deliciosa</h3>
+                <p class="scientific-name"></p>
+
+                <p>Quantité : <span></span></p>
+                <p>Prix unitaire : <span></span> DH</p>
+
+                <button class="btn-modifier" type="button">Modifier</button>
+                <button class="btn-supprimer" type="button">Supprimer</button>
+            </div>
+        </article>
+
+
+
+        </section>
+
+
+    </main>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
