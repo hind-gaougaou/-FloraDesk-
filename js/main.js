@@ -1,26 +1,23 @@
- let arr=[]
+ 
  async function  getdata() {
    const responce= await fetch("../data/plantes.json")
     const plantes = await responce.json()
-   return plantes.plants;
+   return plantes;
  }
    
   async function  init() {
      const reeldata= await getdata()
-      arr =reeldata
-    console.log(reeldata)
-    arr.forEach((plante) => {
+      console.log(reeldata)
+    reeldata.plants.forEach((plante) => {
          affichagecarte(plante) ;
     });
-    
-    
  }
-
 init()
 
 
  const btn_ajout=document.querySelector(".button-ajoute")
- const formule=document.querySelector("#form-dialog")
+
+const formule=document.querySelector("#form-dialog")
   const btn_enregistre=document.querySelector("#enreg-dialog")
   const btn_annuler=document.querySelector("#close-dialog")
 //   infos 
@@ -33,9 +30,9 @@ const price=document.querySelector("#price")
   const picture=document.querySelector("#image")
   const quantite=document.querySelector("#quantity")
 
-
      btn_ajout.addEventListener("click",()=>{
-     formule.showModal();
+     
+    formule.showModal();
         
    })
 
@@ -43,13 +40,21 @@ const price=document.querySelector("#price")
       formule.close()
    })
 
-    formule.addEventListener("submit",(e)=>{
-        e.preventDefault();
-        ajouteplante()
-    })
+   const form = document.querySelector("#plant-form");
 
+form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    if (validation()) {
+        ajouteplante();
+
+        form.reset();
+        formule.close();
+    }
+});
 
     function ajouteplante(){
+      
         let nouvelle_plant={
             category:categorie.value,
             exposition:exposition.value,
@@ -59,14 +64,12 @@ const price=document.querySelector("#price")
              quantity:quantite.value,
              scientificName:nom_scientific.value,
              watering:arrosage.value,
-      
         }
-        arr.push(nouvelle_plant)
+         
         affichagecarte(nouvelle_plant)
-    
+        
     }
-    
-
+ 
 
 
 
@@ -77,6 +80,8 @@ const liste=document.querySelector("#plants-list")
 
 
  function affichagecarte(plante){
+
+
   const cart =document.createElement("article")
    cart.className="plant-card"
 
@@ -125,7 +130,7 @@ const quantit=document.createElement("p")
 
   infos.append(category,status,title,seinc_title,quantit,prix,modifier,supprimer)
    cart.append(image,infos)
-   liste.appendChild(cart)
-
+ 
+   liste.appendChild(cart);
 
 }
