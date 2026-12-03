@@ -1,136 +1,280 @@
  
- async function  getdata() {
-   const responce= await fetch("../data/plantes.json")
-    const plantes = await responce.json()
-   return plantes;
- }
-   
-  async function  init() {
-     const reeldata= await getdata()
-      console.log(reeldata)
-    reeldata.plants.forEach((plante) => {
-         affichagecarte(plante) ;
-    });
- }
-init()
+ 
+ 
+ let plants = []
 
 
- const btn_ajout=document.querySelector(".button-ajoute")
+ let modifierajout=null 
+async function getdata() {
+  const responce = await fetch("../data/plantes.json");
+  const plantes = await responce.json();
+  return plantes;
+}
 
-const formule=document.querySelector("#form-dialog")
-  const btn_enregistre=document.querySelector("#enreg-dialog")
-  const btn_annuler=document.querySelector("#close-dialog")
-//   infos 
-  const nom=document.querySelector("#name")
-  const nom_scientific=document.querySelector("#scientificName")
-  const categorie=document.querySelector("#category")
-  const  exposition=document.querySelector("#exposition")
-  const arrosage=document.querySelector("#watering")
-const price=document.querySelector("#price")
-  const picture=document.querySelector("#image")
-  const quantite=document.querySelector("#quantity")
+async function init() {
+  const reeldata = await getdata();
+  console.log(reeldata);
+      plants = reeldata.plants
+   console.log(plants)
+  plants.forEach((plante) => {
+    affichagecarte(plante);
+  });
+}
+init();
 
-     btn_ajout.addEventListener("click",()=>{
-     
-    formule.showModal();
-        
-   })
+const btn_ajout = document.querySelector(".button-ajoute");
 
-   btn_annuler.addEventListener("click",()=>{
-      formule.close()
-   })
+const formule = document.querySelector("#form-dialog");
+const btn_enregistre = document.querySelector("#enreg-dialog");
+const btn_annuler = document.querySelector("#close-dialog");
+const form = document.querySelector("#plant-form");
 
-   const form = document.querySelector("#plant-form");
+
+//   infos
+const filtre =document.querySelector("#category-filter")
+const recherch =document.querySelector("#search")
+const nom = document.querySelector("#name");
+const nom_scientific = document.querySelector("#scientificName");
+const categorie = document.querySelector("#category");
+const exposition = document.querySelector("#exposition");
+const arrosage = document.querySelector("#watering");
+const price = document.querySelector("#price");
+const picture = document.querySelector("#image");
+const quantite = document.querySelector("#quantity");
+
+
+
+//  affiche de dialog
+
+btn_ajout.addEventListener("click", () => {
+    modifierajout=null;
+  form.reset();
+  formule.showModal();
+});
+ 
+//  close dialog
+btn_annuler.addEventListener("click", () => {
+   modifierajout=null
+  form.reset();
+  formule.close();
+});
+  
+
+//   enregistrement de plant
 
 form.addEventListener("submit", (e) => {
-    e.preventDefault();
+  e.preventDefault();
+  if (modifierajout) {
+    modifierajout.name = nom.value;
+    modifierajout.exposition = exposition.value;
+    modifierajout.image = picture.value;
+    modifierajout.category = categorie.value;
+    modifierajout.price = price.value;
+    modifierajout.quantity = quantite.value;
+    modifierajout.scientificName = nom_scientific.value;
+    modifierajout.watering = arrosage.value;
+    modifierajout = null;
+     
+    liste.innerHTML =""
+    plants.forEach((plt)=>{
+       affichagecarte(plt)
+       
+    })
+  } else {
+  
+    ajouteplante();
+  }
 
-    if (validation()) {
-        ajouteplante();
-
-        form.reset();
-        formule.close();
-    }
+  form.reset();
+  formule.close();
 });
+  
 
-    function ajouteplante(){
-      
-        let nouvelle_plant={
-            category:categorie.value,
-            exposition:exposition.value,
-            image:picture.value,
-            name:nom.value,
-             price:price.value,
-             quantity:quantite.value,
-             scientificName:nom_scientific.value,
-             watering:arrosage.value,
-        }
-         
-        affichagecarte(nouvelle_plant)
-        
-    }
+
+//   fonction d'ajoute
+
+function ajouteplante() {
+  let nouvelle_plant = {
+    category: categorie.value,
+    exposition: exposition.value,
+    image: picture.value,
+    name: nom.value,
+    price: price.value,
+    quantity: quantite.value,
+    scientificName: nom_scientific.value,
+    watering: arrosage.value,
+  };
+       plants.push(nouvelle_plant)
+       console.log( plants);
+  affichagecarte(nouvelle_plant);
+}
+  
+const liste = document.querySelector("#plants-list");
+   
+
+//  fonction d'affichage des cartes
+
+function affichagecarte(plante) {
+  const cart = document.createElement("article");
+  cart.className = "plant-card";
+
+  const image = document.createElement("img");
+  image.src = plante.image;
+  image.alt = plante.name;
+
+  const infos = document.createElement("div");
+  infos.className = "plant-info";
+
+  const category = document.createElement("span");
+  category.className = "plant-category";
+  category.textContent = plante.category;
+
+  const status = document.createElement("span");
+  status.className = "stock-status";
+  status.textContent = plante.exposition;
+
+  const title = document.createElement("h3");
+  title.textContent = plante.name;
+
+  const seinc_title = document.createElement("p");
+  seinc_title.className = "scientific-name";
+  seinc_title.textContent = plante.scientificName;
+  const quantit = document.createElement("p");
+
+  const prix = document.createElement("p");
+  quantit.textContent = "Quantité : " + plante.quantity;
+  prix.textContent = "Prix unitaire : " + plante.price + " DH";
+
+  const modifier = document.createElement("button");
+  modifier.className = "btn-modifier";
+  modifier.type = "button";
+  modifier.textContent = "Modifier";
+
+  modifier.addEventListener("click",()=>{
+      modifierinfosdesplante(plante)
+
+  })
+
+  const supprimer = document.createElement("button");
+  supprimer.className = "btn-supprimer";
+  supprimer.type = "button";
+  supprimer.textContent = "Supprimer";
+  supprimer.addEventListener("click", () => {
+     supprimerplant(plante,cart)
+     console.log(plants)
+  });
+
+  infos.append(
+    category,
+    status,
+    title,
+    seinc_title,
+    quantit,
+    prix,
+    modifier,
+    supprimer,
+  );
+  cart.append(image, infos);
+
+  liste.appendChild(cart);
+}
  
 
 
+    // function de supprimer
+
+function supprimerplant(plante,cart) {
+  const confirmation = confirm("Voulez-vous vraiment supprimer cette plante ?");
+  if (!confirmation) {
+    return;
+  } else {
+    plants = plants.filter((p) => p !== plante);
+    cart.remove();
+  }
+}
 
 
+// fonction de modifier 
 
+function modifierinfosdesplante(plante){
+     modifierajout=plante
+  nom.value = plante.name
+ nom_scientific.value = plante.scientificName
+ categorie.value = plante. category
+ exposition.value = plante. exposition
+ arrosage.value = plante.watering
+ price.value =plante.price
+ picture.value = plante.image
+ quantite.value = plante. quantity
+ formule.showModal()
 
-const liste=document.querySelector("#plants-list")
+}
 
+  function fitrage(){
+     recherch.addEventListener("input",recherche)
+      filtre.addEventListener("change",filtr)
 
- function affichagecarte(plante){
+  }
+ 
+      // recherche
+  function recherche(){
+    
+    const text=recherch.value.trim().toLowerCase()
+      const resultat = plants.filter((plante)=>{
 
-
-  const cart =document.createElement("article")
-   cart.className="plant-card"
-
-   const image=document.createElement("img")
-   image.src=plante.image
-   image.alt=plante.name
-
-   const infos=document.createElement("div")
-   infos.className="plant-info"
-
-   const category=document.createElement("span")
-   category.className="plant-category"
-   category.textContent=plante.category
-
-
-   
-
-
-   const status=document.createElement("span")
-   status.className="stock-status"
-   status.textContent=plante.exposition
-   
-   const title=document.createElement("h3")
-     title.textContent=plante.name
-
-   const seinc_title=document.createElement("p")
-   seinc_title.className="scientific-name"
-   seinc_title.textContent=plante.scientificName
-const quantit=document.createElement("p")
-   const prix=document.createElement("p")
-   quantit.textContent="Quantité : " +plante.quantity
-   prix.textContent= "Prix unitaire : " +plante.price+" DH"
-
-   const modifier=document.createElement("button")
-   modifier.className="btn-modifier"
-   modifier.type="button"
-   modifier.textContent="Modifier"
-
-    const supprimer=document.createElement("button")
-   supprimer.className="btn-supprimer"
-   supprimer.type="button"
-   supprimer.textContent="Supprimer"
+      const nominp=plante.name.toLowerCase().includes(text)
+        
+        return nominp
+        
+    })
+    liste.innerHTML = "";
+   resultat.forEach((plante) => {
+    affichagecarte(plante);
+  });
 
 
   
+     
+  }
 
-  infos.append(category,status,title,seinc_title,quantit,prix,modifier,supprimer)
-   cart.append(image,infos)
- 
-   liste.appendChild(cart);
+  // // filtrer 
+    
+  // function filtr(){
+    
+  //   const  selectcat = filtre.value.toLowerCase() 
+    
+  //      const result = plants.filter((plante)=>{      
+  //       const inputcat = plante.category.toLowerCase().includes(selectcat)  
 
-}
+  //       return inputcat
+  //   })
+  //        liste.innerHTML=""
+  //  result.forEach((plante)=>{
+  //   affichagecarte(plante)
+  //  })
+     
+   
+    
+
+
+
+
+
+
+  // }
+
+
+
+
+
+
+
+
+
+
+
+
+
+   fitrage()
+
+
