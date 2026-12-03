@@ -31,6 +31,7 @@ const form = document.querySelector("#plant-form");
 
 
 //   infos
+const tri=document.querySelector("#tri-plants")
 const filtre =document.querySelector("#category-filter")
 const recherch =document.querySelector("#search")
 const nom = document.querySelector("#name");
@@ -213,6 +214,7 @@ function modifierinfosdesplante(plante){
   function fitrage(){
      recherch.addEventListener("input",recherche)
       filtre.addEventListener("change",filtr)
+      tri.addEventListener("change",trier)
 
   }
  
@@ -237,44 +239,68 @@ function modifierinfosdesplante(plante){
      
   }
 
-  // // filtrer 
+  // filtrer 
     
-  // function filtr(){
+  function filtr(){
     
-  //   const  selectcat = filtre.value.toLowerCase() 
-    
-  //      const result = plants.filter((plante)=>{      
-  //       const inputcat = plante.category.toLowerCase().includes(selectcat)  
+    const  selectcat = filtre.value.toLowerCase() 
+        if(selectcat === "all" || selectcat === ""){
+          return plants ;
+       
+    }
+      const result = plants.filter((plante)=>{      
+        const inputcat = plante.category.toLowerCase().includes(selectcat)  
 
-  //       return inputcat
-  //   })
-  //        liste.innerHTML=""
-  //  result.forEach((plante)=>{
-  //   affichagecarte(plante)
-  //  })
+        return inputcat
+
      
-   
+    })
     
+    
+           liste.innerHTML=""
+   result.forEach((plante)=>{
+    affichagecarte(plante)
+   })
+    }
+    
+  
+
+  
+
+//  tri 
 
 
+function trier() {
+  const trivalue = tri.value;
 
+  switch (trivalue) {
+    case "name-az":
+      plants.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+      break;
+    case "name-za":
+      plants.sort((a, b) => (b.name || "").localeCompare(a.name || ""));
+      break;
+    case "price-c":
+      plants.sort((a, b) => Number(a.price) - Number(b.price));
+      break;
+    case "price-d":
+      plants.sort((a, b) => Number(b.price) - Number(a.price));
+      break;
+    case "quantity-c":
+      plants.sort((a, b) => Number(a.quantity) - Number(b.quantity));
+      break;
+    case "quantity-d":
+      plants.sort((a, b) => Number(b.quantity) - Number(a.quantity));
+      break;
+    default:
+      break;
+  }
 
-
-
-  // }
-
-
-
-
-
-
-
-
-
-
-
-
+  liste.innerHTML = "";
+  plants.forEach((plante) => {
+    affichagecarte(plante);
+  });
+} 
 
    fitrage()
-
 
