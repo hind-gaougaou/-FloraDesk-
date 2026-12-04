@@ -1,5 +1,5 @@
  
- 
+ import { cities } from "../data/cities.js";
  
  let plants = []
 
@@ -16,9 +16,11 @@ async function init() {
   console.log(reeldata);
       plants = reeldata.plants
    console.log(plants)
+   updateKPIs()
   plants.forEach((plante) => {
     affichagecarte(plante);
   });
+
 }
 init();
 
@@ -85,7 +87,7 @@ form.addEventListener("submit", (e) => {
   
     ajouteplante();
   }
-
+updateKPIs()
   form.reset();
   formule.close();
 });
@@ -108,6 +110,7 @@ function ajouteplante() {
        plants.push(nouvelle_plant)
        console.log( plants);
   affichagecarte(nouvelle_plant);
+  updateKPIs()
 }
   
 const liste = document.querySelector("#plants-list");
@@ -192,6 +195,7 @@ function supprimerplant(plante,cart) {
     plants = plants.filter((p) => p !== plante);
     cart.remove();
   }
+  updateKPIs()
 }
 
 
@@ -304,3 +308,94 @@ function trier() {
 
    fitrage()
 
+
+  //  kpi
+  const kpiReferences = document.querySelector("#number");
+const kpiQuantity = document.querySelector("#kpi-quantity");
+const kpiValue = document.querySelector("#kpi-value");
+const kpiCritical = document.querySelector("#kpi-critical");
+
+function updateKPIs() {
+
+  const nbReferences = plants.length;
+
+  
+  let totalQuantity = 0;
+  let totalValue = 0;
+  let criticalCount = 0;
+
+  plants.forEach((plante) => {
+    const qte = Number(plante.quantity) || 0;
+    const prix = Number(plante.price) || 0;
+
+    totalQuantity += qte;
+    totalValue += qte * prix;
+
+    if (qte <= 5) {
+      criticalCount++;
+    }
+  });
+
+  kpiReferences.textContent = nbReferences;
+  kpiQuantity.textContent = totalQuantity;
+  kpiValue.textContent = `${totalValue} DH`;
+  kpiCritical.textContent = `${criticalCount} Action requise`;
+}
+
+
+
+
+
+
+
+   //meteo
+
+// const URL = 'https://api.open-meteo.com/v1/forecast' 
+// async function getMeteo(latitude, longitude) {
+//   // const params = {
+//   //   params: {
+//   //     latitude,
+//   //     longitude,
+//   //     current: [
+//   //       "temperature_2m",
+//   //       "relative_humidity_2m",
+//   //       "wind_speed_10m",
+//   //       "apparent_temperature",
+//   //       "is_day",
+//   //       "precipitation"
+//   //     ].join(","),
+//   //     daily: "precipitation_probability_max",
+//   //     timezone: "auto",
+//   //     temperature_unit: "celsius",
+//   //     wind_speed_unit: "kmh"
+//   //   }
+//   // }
+//        const reponse = await fetch(URL);
+//        const data = await reponse.json();
+//       //  if (!data.ok) {
+//       //   throw new Error
+//       //  }
+//   return data;
+// }
+
+// // affichage des selecion(city)
+// const selectMeteo=document.getElementById("meteo")
+// const FindMeteo = document.getElementById("chercher-meteo")
+// function creatselect(parant) {
+//   cities.forEach((element)=>{
+//     const option = document.createElement("option")
+//     option.setAttribute("data-lat",element.lat)
+//     option.setAttribute("data-long",element.long)
+//     option.textContent=element.city
+//     parant.append(option)
+//   })
+
+// } 
+// creatselect(selectMeteo)
+
+// FindMeteo.addEventListener('click',async(e)=>{
+//   const option = selectMeteo.selectedOptions[0]
+//   console.log(option.dataset.long)
+//   const res = await getMeteo(option.dataset.lat,option.dataset.long)
+//   console.log(res)
+// })
