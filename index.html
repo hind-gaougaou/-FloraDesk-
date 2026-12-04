@@ -2,254 +2,186 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FloraDesk</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FloraDesk</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-     
-    <main>
-        <header>FloraDesk</header>
-         <section class="hero">
-            <div class="hero-content">
-            <span> Tableau de bord principal</span>
-            <h2>Bienvenue sur FloraDesk</h2>
-            <p>Gérez votre pépinière facilement, surveillez la végétation et suivez vos stocks en temps réel.</p>
-             </div>
-             <div class="hero-image"><img src="images/img1.jpg" alt="plantes"></div>
 
-         </section>
-         <section class="cards">
-              <article class="carte">
-                <p>Nombre de références</p>
-                <h3 id="number">48</h3>
-                <span>+4 ce mois</span>
-              </article>
-               <article class="carte">
-                <p>Quantité totale en stock</p>
-                <h3>1 420</h3>
-                <span>Unités en pépinière</span>
-              </article> <article class="carte">
-                <p>Valeur totale du stock</p>
-                <h3>86 450 DH</h3>
-                <span>Évaluation courante</span>
-              </article>
-              <article class="carte">
-                <p>Stock critique</p>
-                <h3>5 Action requise</h3>
-                <span class="stock-critique"><p>Variétés sous le seuil (≤ 5)</p></span>
-              </article>
-         </section>
-         <section class="weather">
-            <div class="meteo">
-            <div >
-            <h2>Météo agricole</h2>
-    <p>Meknès, Plaine du Saïs — <span>Station 01</span></p></div>
+  <main>
+    <header>FloraDesk</header>
+    <section class="hero">
+      <div class="hero-content">
+        <span> Tableau de bord principal</span>
+        <h2>Bienvenue sur FloraDesk</h2>
+        <p>Gérez votre pépinière facilement, surveillez la végétation et suivez vos stocks en temps réel.</p>
+      </div>
+      <div class="hero-image"><img src="images/img1.jpg" alt="plantes"></div>
 
-    <div>
-      <h2>24°C</h2>
-      <p>Ensoleillé • Climat propice</p>
-      <p>Humidité air : <strong>48%</strong></p>
-    </div>
+    </section>
+ 
+      
 
-    <div>
-      <p>Vitesse du vent : <strong>14 km/h</strong></p>
-      <p>Précipitations : <strong>0.0 mm</strong></p>
-    </div>
+    <section class="cards">
+      <article class="carte">
+        <p>Nombre de références</p>
+        <h3 id="number">0</h3>
+        <span>+4 ce mois</span>
+      </article>
 
-    <p>
-     Conditions optimales pour les travaux d'arrosage ciblé et la ventilation des serres n°2 et 3.
-    </p>
-    </div>
-      <div class="alerte">
-  <div class="alerte-top">
-    <h2>Vigilance Stock : 5 Variétés sous le Seuil</h2>
-    <span class="badge">Action Requise</span>
-  </div>
+      <article class="carte">
+        <p>Quantité totale en stock</p>
+        <h3 id="kpi-quantity">0</h3>
+        <span>Unités en pépinière</span>
+      </article>
 
-  <div class="ligne">
-    <div class="nom">
-      <span></span>
-      <strong>Lavande vraie</strong>
-      <p>Lavandula angustifolia</p>
-    </div>
-    <span class="qte">3 unités</span>
-  </div>
+      <article class="carte">
+        <p>Valeur totale du stock</p>
+        <h3 id="kpi-value">0 DH</h3>
+        <span>Évaluation courante</span>
+      </article>
 
-  <div class="ligne">
-    <div class="nom">
-      <span></span>
-      <strong>Citronnier 4 Saisons</strong>
-      <p>Citrus limon</p>
-    </div>
-    <span class="qte">2 unités</span>
-  </div>
-
-  <div class="ligne">
-    <div class="nom">
-      <span></span>
-      <strong>Romarin Officinal</strong>
-      <p>Salvia rosmarinus</p>
-    </div>
-    <span class="qte">4 unités</span>
-  </div>
-
-  <div class="ligne">
-    <div class="nom">
-      <span></span>
-      <strong>Basilic Grand Vert</strong>
-      <p>Ocimum basilicum</p>
-    </div>
-    <span class="qte">4 unités</span>
-  </div>
-
-  <div class="ligne">
-    <div class="nom">
-      <span></span>
-      <strong>Monstera Deliciosa</strong>
-      <p>Monstera deliciosa</p>
-    </div>
-    <span class="qte">5 unités</span>
-  </div>
-</div>
-
-
-
-
-
-
-
-     </section>
-     <!-- THE METEO -->
-      <!-- <section class="meteo-section">
-        <h2 class="meteo-titre">Météo agricole & Télémétrie agronomique</h2>
-        <p>Données en direct couplées aux sondes tensiométriques et à l'ETP du bassin Saïs</p>
-        <div class="carte-meteo">
-            <div class="temperature">
-                <h6>Conditions Actuelles • Serre & Plein Air</h6>
-                <h4>24°C</h4>
-                <div class="information">
-                <span>Ensoleillé</span>
-                <p>Rayonnement photosynthétique optimal</p></div>
-            </div>
-            <div class="cart-infos">
-                <div>
-                    <div><img src="" alt=""><p>Vent</p></div>
-                    <h6>14 km/h</h6>
-                    <p>Direction NO</p>
-                </div>
-                <div>
-                    <div><img src="" alt=""><p>Précipitation</p></div>
-                    <h6>0.0 mm</h6>
-                    <p>Risque: 5%</p>
-                </div>
-                <div>
-                    <div><img src="" alt=""><p>Humidité</p></div>
-                    <h6>48% HR</h6>
-                    <p>Plage idéale</p>
-                </div>
-                <div>
-                    <div><img src="" alt=""><p>ETo Jour</p></div>
-                    <h6>3.8 mm/j</h6>
-                    <p>Évapotranspiration</p>
-                </div>
-            </div>
+      <article class="carte">
+        <p>Stock critique</p>
+        <h3 id="kpi-critical">0 Action requise</h3>
+        <span class="stock-critique">
+          <p>Variétés sous le seuil (≤ 5)</p>
+        </span>
+      </article>
+    
+    </section>
+    <section class="weather">
+      <div class="meteo">
+        <div>
+          <h2>Météo agricole</h2>
+          <p id="meteo-ville">Meknès, Maroc — <span>Station 01</span></p>
         </div>
 
+        <div>
+          <h2 id="meteo-temp">24°C</h2>
+          <p id="meteo-desc">Ensoleillé • Climat propice</p>
+          <p>Humidité air : <strong id="meteo-hum">48%</strong></p>
+        </div>
+
+        <div>
+          <p>Vitesse du vent : <strong id="meteo-vent">14 km/h</strong></p>
+          <p>Précipitations : <strong id="meteo-pluie">0.0 mm</strong></p>
+        </div>
+
+        <p id="meteo-conseil">
+          Conditions optimales pour les travaux d'arrosage ciblé et la ventilation des serres n°2 et 3.
+        </p>
+
+        <div>
+          <label for="meteo">Ville : </label>
+          <input type="text" id="meteo" placeholder="Ex: Youssoufia...">
+          <button type="button" id="chercher-meteo">Chercher</button>
+        </div>
+      </div>
+    </section>
+  
+    <!--  THE PARTIE OF INVENTION  -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <h1>Bienvenue dans votre espace de <p id="half">gestion végétale</p>
+        </h1>
+        <p class="description">Supervision agronomique continue, gestion fine des stocks et régulation
+          micro-climatique en temps
+          réel.</p>
+      </div>
+      <button class="button-ajoute">+ Ajouter une plante</button>
+      <dialog id="form-dialog">
+        <form id="plant-form" novalidate>
+
+          <h2>Ajouter une plante</h2>
+
+          <label for="name">Nom commun</label>
+          <input type="text" id="name" >
+          <span class="error" id="name-error"></span>
+
+          <label for="scientificName">Nom scientifique</label>
+
+          <input type="text" id="scientificName" >
+          <span class="error" id="scientific-error"></span>
+
+          <label for="category">Catégorie</label>
+          <input type="text" id="category" >
+          <span class="error" id="category-error"></span>
+
+          <label for="exposition">Exposition</label>
+          <input type="text" id="exposition" >
+          <span class="error" id="exposition-error"></span>
+
+          <label for="watering">Arrosage</label>
+          <input type="text" id="watering" >
+          <span class="error" id="watering-error"></span>
+
+          <label for="quantity">Quantité</label>
+          <input type="number" id="quantity" >
+          <span class="error" id="quantity-error"></span>
 
 
-      </section> -->
-<!--  THE PARTIE OF INVENTION  -->
-     <section class="hero-section">
-            <div class="hero-content">
-                <h1>Bienvenue dans votre espace de <p id="half">gestion végétale</p>
-                </h1>
-                <p class="description">Supervision agronomique continue, gestion fine des stocks et régulation
-                    micro-climatique en temps
-                    réel.</p>
-            </div>
-            <button class="button-ajoute">+ Ajouter une plante</button>
-            <dialog id="form-dialog">
-                <form id="plant-form">
+          <label for="price">Prix (DH)</label>
+          <input type="number" id="price" >
+          <span class="error" id="price-error"></span>
 
-                    <h2>Ajouter une plante</h2>
+          <label for="image">Image (URL facultative)</label>
+          <input type="url" id="image">
+          <span class="error" id="image-error"></span>
 
-                    <label for="name">Nom commun</label>
-                    <input type="text" id="name" required>
-                    <label for="scientificName">Nom scientifique</label>
-                    <input type="text" id="scientificName" required>
+          <button type="submit" id="enreg-dialog">Enregistrer</button>
+          <button type="button" id="close-dialog">Annuler</button>
+        </form>
+      </dialog>
 
-                    <label for="category">Catégorie</label>
-                    <input type="text" id="category" required>
+    </section>
+    <section class="filters">
 
-                    <label for="exposition">Exposition</label>
-                    <input type="text" id="exposition" required>
+      <!-- Recherche -->
+      <div class="search">
+        <label for="search">Rechercher une plante : </label>
+        <input type="search" id="search" placeholder="Nom commun ou scientifique...">
+      </div>
 
-                    <label for="watering">Arrosage</label>
-                    <input type="text" id="watering" required>
+      <!-- Filtrage -->
+      <div class="filter">
+        <label for="category-filter">Catégorie : </label>
+        <select id="category-filter">
+          <option value="all">Toutes les catégories</option>
+          <option value="Plante d'intérieur">Plante d'intérieur</option>
+          <option value="aromatique">Aromatique</option>
+          <option value="fruitier">Arbre fruitier</option>
+          <option value="succulente">Succulente</option>
+        </select>
+      </div>
 
-                    <label for="quantity">Quantité</label>
-                    <input type="number" id="quantity" min="0" required>
+      <!-- Tri -->
+      <div class="tri">
+        <label for="tri-plants">Trier par : </label>
+        <select id="tri-plants">
+          <option value="">try</option>
+          <option value="name-az">Nom (A-Z)</option>
+          <option value="name-za">Nom (Z-A)</option>
+          <option value="price-c">Prix (croissant)</option>
+          <option value="price-d">Prix (décroissant)</option>
+          <option value="quantity-c">Quantité (croissante)</option>
+          <option value="quantity-d">Quantité (décroissante)</option>
+        </select>
+      </div>
 
-                    <label for="price">Prix (DH)</label>
-                    <input type="number" id="price" required>
+    </section>
+    <!-- cards -->
 
-                    <label for="image">Image (URL facultative)</label>
-                    <input type="url" id="image">
-
-                    <button type="submit" id="enreg-dialog">Enregistrer</button>
-                    <button type="button" id="close-dialog">Annuler</button>
-                </form>
-            </dialog>
-
-        </section>
-        <section class="filters">
-
-            <!-- Recherche -->
-            <div class="search">
-                <label for="search">Rechercher une plante : </label>
-                <input type="search" id="search" placeholder="Nom commun ou scientifique...">
-            </div>
-
-            <!-- Filtrage -->
-            <div class="filter">
-                <label for="category-filter">Catégorie : </label>
-                <select id="category-filter">
-                    <option value="all">Toutes les catégories</option>
-                    <option value="interieur">Plante d'intérieur</option>
-                    <option value="aromatique">Aromatique</option>
-                    <option value="fruitier">Arbre fruitier</option>
-                    <option value="succulente">Succulente</option>
-                </select>
-            </div>
-
-            <!-- Tri -->
-            <div class="tri">
-                <label for="tri-plants">Trier par : </label>
-                <select id="tri-plants">
-                    <option value="name-asc">Nom (A-Z)</option>
-                    <option value="name-desc">Nom (Z-A)</option>
-                    <option value="price-asc">Prix (croissant)</option>
-                    <option value="price-desc">Prix (décroissant)</option>
-                    <option value="quantity-asc">Quantité (croissante)</option>
-                    <option value="quantity-desc">Quantité (décroissante)</option>
-                </select>
-            </div>
-
-        </section>
-        <!-- cards -->
-
-     <section id="plants-list"> 
+    <p id="etat-liste" style="display: none;"></p>
+    <section id="plants-list"></section>
 
 
-
-     </section>
-
-
-    </main>
-     <script type="module" src="js/main.js"></script>
+  </main>
+  <footer></footer>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 
 </html>
