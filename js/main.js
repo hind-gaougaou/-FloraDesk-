@@ -1,5 +1,5 @@
  
- import { cities } from "../data/cities.js";
+ import axios from "https://cdn.jsdelivr.net/npm/axios@1/dist/esm/axios.min.js";
  
  let plants = []
 
@@ -350,52 +350,60 @@ function updateKPIs() {
 
    //meteo
 
-// const URL = 'https://api.open-meteo.com/v1/forecast' 
-// async function getMeteo(latitude, longitude) {
-//   // const params = {
-//   //   params: {
-//   //     latitude,
-//   //     longitude,
-//   //     current: [
-//   //       "temperature_2m",
-//   //       "relative_humidity_2m",
-//   //       "wind_speed_10m",
-//   //       "apparent_temperature",
-//   //       "is_day",
-//   //       "precipitation"
-//   //     ].join(","),
-//   //     daily: "precipitation_probability_max",
-//   //     timezone: "auto",
-//   //     temperature_unit: "celsius",
-//   //     wind_speed_unit: "kmh"
-//   //   }
-//   // }
-//        const reponse = await fetch(URL);
-//        const data = await reponse.json();
-//       //  if (!data.ok) {
-//       //   throw new Error
-//       //  }
-//   return data;
-// }
+// const URL = "https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1&language=en&format=json"
+ const villes=document.querySelector("#meteo")
+ const meteoville=document.querySelector("#meteo-ville")
+  const meteotemper=document.querySelector("#meteo-temp")
+  const meteodescrption=document.querySelector("#meteo-desc")
+  const meteohumudite=document.querySelector("#meteo-hum")
+ const meteopreciption=document.querySelector("#meteo-pluie")
+  const meteovent=document.querySelector("#meteo-vent")
+const btnChercherMeteo = document.querySelector("#chercher-meteo");
 
-// // affichage des selecion(city)
-// const selectMeteo=document.getElementById("meteo")
-// const FindMeteo = document.getElementById("chercher-meteo")
-// function creatselect(parant) {
-//   cities.forEach((element)=>{
-//     const option = document.createElement("option")
-//     option.setAttribute("data-lat",element.lat)
-//     option.setAttribute("data-long",element.long)
-//     option.textContent=element.city
-//     parant.append(option)
-//   })
+async function getdonnee(ville) {
+       if (!ville.trim()) return;
+  
+        
+    try {
+      
+       const reponse = await axios.get( `https://geocoding-api.open-meteo.com/v1/search?name=${ville}&count=1&language=en&format=json`);
+      
+       if (!reponse.data.results) {
+      return;
+    }
+     const geodata= reponse.data.results[0];
+       const responcemeteo= await axios.get(
+    `https://api.open-meteo.com/v1/forecast?latitude=${geodata.latitude}&longitude=${geodata.longitude}&current=temperature_2m,precipitation,wind_speed_10m,cloud_cover,relative_humidity_2m`)
+         
+       const meteodata=responcemeteo.data.current
 
-// } 
-// creatselect(selectMeteo)
+       meteoville.textContent= geodata.name;
+           meteotemper.textContent=`${meteodata.temperature_2m} °C`;
+             meteodescrption.textContent=`Nuages: ${meteodata.cloud_cover}% | Humidité: ${meteodata.relative_humidity_2m}%`
+                meteohumudite.textContent=` Humidité: ${meteodata.relative_humidity_2m}%`
+         meteopreciption.textContent= `Pluie: ${meteodata.precipitation} mm`;
+          meteovent.textContent=`Vent: ${meteodata.wind_speed_10m} km/h`;
+     } catch (error) {
+      console.error("Erreur GET :", error);
+    }
 
-// FindMeteo.addEventListener('click',async(e)=>{
-//   const option = selectMeteo.selectedOptions[0]
-//   console.log(option.dataset.long)
-//   const res = await getMeteo(option.dataset.lat,option.dataset.long)
-//   console.log(res)
-// })
+}
+
+
+
+
+btnChercherMeteo.addEventListener("click", () => {
+  getdonnee(villes.value);
+});
+
+villes.addEventListener("click", () => {
+  
+    getdonnee(villes.value);
+  
+});
+
+getdonnee("Youssoufia");
+
+
+
+
